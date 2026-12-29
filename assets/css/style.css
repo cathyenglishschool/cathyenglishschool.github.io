@@ -502,6 +502,8 @@ figure {
 
 .course-card {
   text-align: center;
+  display: flex;
+  flex-direction: column;
 }
 
 .course-card h3 {
@@ -514,6 +516,8 @@ figure {
 .course-photo-wrap {
   margin: 0 auto 12px;
   max-width: 440px;
+  width: 100%;
+  flex: 1;
 }
 
 .course-photo {
