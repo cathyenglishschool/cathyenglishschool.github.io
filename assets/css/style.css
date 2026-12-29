@@ -1407,7 +1407,7 @@ figure {
 .site-footer {
   background-color: var(--footer-bg);
   color: var(--footer-text);
-  padding: 20px 0 64px;
+  padding: 20px 0 84px;
   font-size: 13px;
 }
 
@@ -1668,6 +1668,10 @@ figure {
     text-align: center;
   }
 
+  .career-gallery img.portrait-photo {
+    margin: 0 auto;
+  }
+
   .map-embed-wrap iframe {
     height: 320px;
     min-height: 300px;
@@ -1679,5 +1683,14 @@ figure {
 
   .mobile-hide-br br {
     display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .pricing-table th,
+  .pricing-table td {
+    padding: 8px 6px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 }

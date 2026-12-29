@@ -1,13 +1,16 @@
-# カティイングリッシュスクール 静的サイト移行ガイド
+# カティイングリッシュスクール 静的サイト移行・運用ガイド（GitHub Pages）
 
 `https://cathyenglishschool.com/` の高速静的サイト版です。WordPress の全ページ・URL構成・文章・写真をそのまま維持しつつ、画像を WebP 化して軽量・モバイル対応の静的サイトとして構築しています。
+
+- **GitHub リポジトリ**: `https://github.com/cathyenglishschool/cathyenglishschool.github.io`
+- **GitHub Pages プレビュー URL**: `https://cathyenglishschool.github.io/`
 
 ---
 
 ## 目次
 
 1. [Google フォームの作成とサイトへの埋め込み](#1-google-フォームの作成とサイトへの埋め込み)
-2. [Cloudflare Pages へのデプロイ（仮URLで公開）](#2-cloudflare-pages-へのデプロイ仮urlで公開)
+2. [GitHub Pages への公開・更新手順](#2-github-pages-への公開更新手順)
 3. [公開前の動作確認チェックリスト](#3-公開前の動作確認チェックリスト)
 4. [独自ドメイン（cathyenglishschool.com）の切り替え手順](#4-独自ドメインcathyenglishschoolcomの切り替え手順)
 5. [ローカルでのプレビュー方法](#5-ローカルでのプレビュー方法)
@@ -41,13 +44,13 @@
 3. **「新しい回答についてのメール通知を受け取る」** にチェックを入れます。
 4. （任意）同じ「回答」タブの **「スプレッドシートにリンク」** を押すと、お問い合わせ履歴が Google スプレッドシートに自動保存されます。
 5. 上部タブ **「設定」** → **「回答」** を開き、以下を確認します。
-   - **「回答を 1 回に制限する」**：**オフ**（ログイン不要で誰でも送信できるようにするため）
+   - **「回答を 1 回に制限する」**：**オフ**（Google ログイン不要で誰でも送信できるようにするため）
    - **「プレゼンテーション」→「確認メッセージ」**：送信後に表示するメッセージ（例：「お問い合わせありがとうございます。担当者よりご連絡いたします。」）を設定できます。
 
 ### 1-3. 埋め込み用 URL を取得する
 
 1. フォーム右上の **「公開」**（または **「送信」**）ボタンをクリックします（未公開の場合はまずフォームを公開します）。
-2. フォーム右上の共有／送信メニューから **`<>`（HTML を埋め込む）** タブを選びます。
+2. 共有／送信メニューから **`<>`（HTML を埋め込む）** タブを選びます。
 3. 表示された `<iframe src="...">` の中から **`src` の URL 部分だけ** をコピーします。
    - 例：`https://docs.google.com/forms/d/e/1FAIpQLSeXXXXXXXXXXXXXXXXXXXX/viewform?embedded=true`
    - 末尾に `?embedded=true` が付いていることを確認してください。
@@ -75,55 +78,39 @@
 
 ---
 
-## 2. Cloudflare Pages へのデプロイ（仮URLで公開）
+## 2. GitHub Pages への公開・更新手順
 
-ビルド不要の純粋な静的サイトのため、Cloudflare Pages へそのまま公開できます。おすすめは今後の更新が簡単な **方法A（GitHub 連携）** です。
+このリポジトリはすでに **GitHub Pages（`main` ブランチのルート `/`）** で公開設定されています（`.nojekyll` 配置済みのため、そのまま高速に静的配信されます）。
 
-### 方法 A：GitHub リポジトリ連携でデプロイ（推奨）
+### 今後の更新方法
 
-1. このプロジェクト一式を GitHub のリポジトリ（Private でも可）にプッシュします。
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial static site migration"
-   git branch -M main
-   git remote add origin https://github.com/<ユーザー名>/<リポジトリ名>.git
-   git push -u origin main
-   ```
-2. [Cloudflare ダッシュボード](https://dash.cloudflare.com/) にログインします（アカウントがない場合は無料プランで作成）。
-3. 左メニューから **「Workers & Pages」** → **「作成（Create）」** → **「Pages」** タブ → **「Git に接続（Connect to Git）」** をクリックします。
-4. GitHub アカウントを連携し、作成したリポジトリを選択して **「セットアップの開始」** をクリックします。
-5. ビルド設定を以下のように入力します：
-   - **プロジェクト名**：`cathyenglishschool`（`cathyenglishschool.pages.dev` という確認用URLが作られます）
-   - **本番ブランチ**：`main`
-   - **フレームワーク プリセット**：`なし（None）`
-   - **ビルド コマンド**：**空欄のまま**
-   - **ビルド出力ディレクトリ**：`/`（または空欄のまま）
-6. **「保存してデプロイ」** をクリックします。数十秒でデプロイが完了し、`https://cathyenglishschool.pages.dev/` でプレビューできるようになります。
+文章や Google フォーム URL を変更したあとは、`main` ブランチにプッシュするだけで自動的に公開サイトへ反映されます（反映まで約 30 秒〜1 分）。
 
-### 方法 B：フォルダをそのままアップロード（Direct Upload）
+```bash
+git add -A
+git commit -m "Google フォームの埋め込みURLを設定"
+git push origin main
+```
 
-GitHub を使わない場合は、Cloudflare Pages の画面からフォルダを直接アップロードできます。
+※ GitHub の画面上で `お問合せ/index.html` を直接開いて鉛筆アイコン（編集）から書き換えてコミットすることも可能です。
 
-1. Cloudflare ダッシュボード → **「Workers & Pages」** → **「作成」** → **「Pages」** タブ → **「アセットをアップロード（Upload assets）」** を選択します。
-2. プロジェクト名（例：`cathyenglishschool`）を入力し **「プロジェクトの作成」** をクリックします。
-3. このプロジェクトのフォルダ全体（`index.html` や `assets/` が入っているルートフォルダ）をドラッグ＆ドロップし、**「サイトをデプロイ」** をクリックします。
+デプロイ状況はリポジトリの **「Actions」** タブ（`pages-build-deployment`）または **「Settings」→「Pages」** で確認できます。
 
 ---
 
 ## 3. 公開前の動作確認チェックリスト
 
-独自ドメインを切り替える**前に**、発行された `https://<プロジェクト名>.pages.dev/` を PC とスマートフォンの両方で開き、以下をすべて確認してください。
+独自ドメインを切り替える**前に**、プレビュー URL（`https://cathyenglishschool.github.io/`）を PC とスマートフォンの両方で開き、以下をすべて確認してください。
 
 - [ ] **全ページの表示確認**
-  - `/`（ホーム）
-  - `/アクセス/`（Google マップと入口写真の表示）
-  - `/スクールについて/`（写真ギャラリー・カリキュラム）
-  - `/レッスン・料金のご案内/`（料金表・無料体験ボタン）
-  - `/生徒様の声/`（吹き出しレイアウト・全文）
-  - `/講師紹介/`（プロフィール・芸能活動ギャラリー・メール/電話リンク）
-  - `/blog/` → `/2021/04/14/新型コロナウイルス対応について/`
-  - `/お問合せ/`（ヒーロー画像・案内文・Google フォーム）
+  - ホーム（`/`）
+  - アクセス（`/アクセス/` — Google マップと入口写真の表示）
+  - スクールについて（`/スクールについて/` — 写真ギャラリー・カリキュラム）
+  - レッスン・料金のご案内（`/レッスン・料金のご案内/` — 料金表・無料体験ボタン）
+  - 生徒様の声（`/生徒様の声/` — 吹き出しレイアウト・全文）
+  - 講師紹介（`/講師紹介/` — プロフィール・芸能活動ギャラリー・メール/電話リンク）
+  - お知らせ（`/blog/`）→ 記事ページ（`/2021/04/14/新型コロナウイルス対応について/`）
+  - お問い合わせ（`/お問合せ/` — ヒーロー画像・案内文・Google フォーム）
 - [ ] **インタラクティブ動作の確認**
   - ホームのスライダー左右矢印（スライド1 ↔ スライド2）
   - コース案内の料金プルダウン（幼稚園〜大人、プライベート／セミプライベート）で料金が切り替わること
@@ -136,36 +123,44 @@ GitHub を使わない場合は、Cloudflare Pages の画面からフォルダ�
 
 ## 4. 独自ドメイン（cathyenglishschool.com）の切り替え手順
 
-`*.pages.dev` での動作確認がすべて完了したら、`cathyenglishschool.com` を Cloudflare Pages に向けます。
+`https://cathyenglishschool.github.io/` での動作確認がすべて完了したら、`cathyenglishschool.com` を GitHub Pages に切り替えます。
 
 > **重要：** 切り替えが完了して HTTPS で正常に表示されるまでは、**現在の WordPress サーバーや契約を解約・停止しないでください**（万が一の切り戻しのため、切り替え後 1〜2 週間ほど残しておくと安心です）。
+> また、DNS 変更時は **メール用の MX / TXT / SPF / DKIM レコードを絶対に削除しないよう** ご注意ください。
 
-### パターン 1：ドメインの DNS を Cloudflare で管理している場合（最も簡単・推奨）
+### ステップ 1：DNS レコードを変更する（ドメイン管理会社 / DNS 管理画面）
 
-1. Cloudflare ダッシュボードで対象ドメイン（`cathyenglishschool.com`）を Cloudflare に追加していない場合：
-   - 左メニュー **「Web サイト」** → **「サイトを追加」** で `cathyenglishschool.com` を追加（Free プランを選択）。
-   - 現在の DNS レコード（メール用の **MX / TXT / SPF / DKIM レコード** などが消えないよう必ず確認！）が自動スキャンされるのを確認します。
-   - ドメイン管理会社（お名前.com、ムームードメイン、GoDaddy 等）側で、Cloudflare が指定する 2 つのネームサーバーへ変更し、有効化（Active）になるまで待ちます。
-2. 左メニュー **「Workers & Pages」** → デプロイした `cathyenglishschool` プロジェクトを開きます。
-3. **「カスタムドメイン（Custom domains）」** タブ → **「カスタムドメインを設定（Set up a custom domain）」** をクリックします。
-4. `cathyenglishschool.com` を入力して **「続行」** をクリックします。
-5. Cloudflare が自動的に DNS（CNAME フラットニング）の設定内容を案内するので、内容を確認して **「ドメインを有効化（Activate domain）」** をクリックします。
-   - もし既存の `A` レコードや `CNAME` レコード（旧 WordPress サーバーの IP を指しているもの）が衝突する場合は、Cloudflare の **「DNS」→「レコード」** から旧 `cathyenglishschool.com` の `A` レコードを削除してから再度有効化します（※ **MX レコードやメール関連レコードは絶対に削除しないでください**）。
-6. 必要に応じて `www.cathyenglishschool.com` も同様にカスタムドメインに追加します（または Cloudflare のリダイレクトルールで `www.cathyenglishschool.com` → `https://cathyenglishschool.com` へ 301 リダイレクトを設定します）。
-7. 数分〜数十分で SSL 証明書が自動発行され、ステータスが **「有効（Active）」** になります。
+現在 `cathyenglishschool.com` の DNS を管理しているサービス（Cloudflare / お名前.com / Route 53 / ムームードメイン等）にログインし、以下のようにレコードを設定します。
 
-### パターン 2：DNS を外部（ドメイン管理会社など）のまま切り替える場合
+1. **ルートドメイン（`cathyenglishschool.com` / ホスト名 `@` または空欄）の `A` レコード**
+   - 旧 WordPress サーバーの IP アドレスを削除し、GitHub Pages 公式の 4 つの `A` レコードを登録します：
+     - `185.199.108.153`
+     - `185.199.109.153`
+     - `185.199.110.153`
+     - `185.199.111.153`
+   - （IPv6 を使う場合は `AAAA` レコードも追加可能：`2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`）
+2. **`www` サブドメイン（`www.cathyenglishschool.com`）の `CNAME` レコード（推奨）**
+   - ホスト名：`www`
+   - タイプ：`CNAME`
+   - 値：`cathyenglishschool.github.io`
+   - ※ Cloudflare DNS をお使いの場合、最初はプロキシを **「DNS のみ（灰色の雲）」** にしておくと GitHub Pages の証明書発行がスムーズです。
 
-1. Cloudflare Pages の **「カスタムドメイン」** で `cathyenglishschool.com` を入力します。
-2. 表示される指定の CNAME ターゲット（`cathyenglishschool.pages.dev`）をドメイン管理会社の DNS 設定に登録します。
-   - ※ ルートドメイン（`cathyenglishschool.com`）に CNAME を設定できない DNS 事業者の場合は、**パターン 1（Cloudflare DNS の利用・無料）** に切り替えることを強くおすすめします。
+### ステップ 2：GitHub Pages 側でカスタムドメインを設定する
 
-### 切り替え後の最終確認
+1. GitHub で `cathyenglishschool/cathyenglishschool.github.io` リポジトリを開きます。
+2. **「Settings」** → 左メニューの **「Pages」** をクリックします。
+3. **「Custom domain」** 欄に `cathyenglishschool.com` と入力し、**「Save」** をクリックします。
+   - GitHub が自動で `CNAME` ファイルをリポジトリに追加し、DNS チェックを実行します。
+4. DNS チェックが緑色（`DNS check successful`）になり、SSL 証明書の発行が完了するまで数分〜最大数十分待ちます。
+5. 証明書の発行が完了したら、同じ画面の **「Enforce HTTPS」** にチェックを入れます。
 
-1. ブラウザのシークレットウィンドウおよびスマートフォン（Wi-Fi オフのモバイル回線）で `https://cathyenglishschool.com/` にアクセスします。
+### ステップ 3：切り替え後の最終確認
+
+1. PC のシークレットウィンドウおよびスマートフォン（Wi-Fi オフのモバイル回線）で `https://cathyenglishschool.com/` にアクセスします。
 2. アドレスバーに鍵マーク（HTTPS / SSL）が表示され、新しい静的サイトが高速に読み込まれることを確認します。
-3. お問い合わせページ（`https://cathyenglishschool.com/お問合せ/`）から再度テスト送信を行い、メール通知が届くことを確認します。
-4. メール（`cathy@cathyes.com` 等）を利用している場合は、念のため送受信に影響がないことも確認してください。
+3. `http://cathyenglishschool.com/` や `https://www.cathyenglishschool.com/` へアクセスしても正しく `https://cathyenglishschool.com/` へリダイレクトされることを確認します。
+4. `https://cathyenglishschool.com/お問合せ/` から再度テスト送信を行い、Google フォームのメール通知が届くことを確認します。
+5. メール（`cathy@cathyes.com` 等）を利用している場合は、念のため送受信に影響がないことも確認してください。
 
 ---
 
